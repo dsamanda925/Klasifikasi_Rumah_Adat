@@ -1,0 +1,31 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python temporary files
+*.log
+*.tmp
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# VS Code local settings
+.vscode/
+
+# Dataset besar
+dataset/
+dataset_baru/
+
+# Catatan:
+# Jangan abaikan folder models karena app.py
+# membutuhkan file model dan hasil evaluasi.
