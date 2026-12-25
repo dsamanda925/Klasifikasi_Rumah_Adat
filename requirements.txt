@@ -1,8 +1,8 @@
-tensorflow
 streamlit
+tensorflow
 numpy
 pandas
-pillow
 matplotlib
 scikit-learn
 plotly
+pillow
