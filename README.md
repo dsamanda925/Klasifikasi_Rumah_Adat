@@ -1,27 +1,28 @@
-
 # 🏛️ Klasifikasi Rumah Adat Indonesia
 
-## Deskripsi Proyek
+## 1. Deskripsi Proyek
 
-Proyek ini merupakan aplikasi Artificial Intelligence berbasis web yang dikembangkan untuk mengidentifikasi dan mengklasifikasikan rumah adat Indonesia menggunakan teknologi Deep Learning.
+Proyek ini merupakan aplikasi Artificial Intelligence berbasis web yang dikembangkan untuk mengidentifikasi dan mengklasifikasikan berbagai jenis rumah adat Indonesia menggunakan teknologi Deep Learning.
 
-Sistem ini menggunakan dua model Deep Learning, yaitu Custom Convolutional Neural Network (CNN) dan MobileNetV2. Kedua model digunakan untuk melakukan prediksi gambar rumah adat dan membandingkan hasil klasifikasinya.
+Pengembangan proyek ini dilatarbelakangi oleh keberagaman rumah adat di Indonesia yang memiliki bentuk, desain, dan karakteristik berbeda-beda. Melalui teknologi pengolahan citra, sistem ini diharapkan dapat membantu mengenali jenis rumah adat berdasarkan gambar yang diunggah oleh pengguna.
 
-Aplikasi dikembangkan menggunakan Python dan Streamlit agar pengguna dapat mengunggah gambar rumah adat dan memperoleh hasil identifikasi secara langsung.
+Proyek ini menggunakan dua model Deep Learning, yaitu **Custom Convolutional Neural Network (CNN)** dan **MobileNetV2**. Kedua model diterapkan untuk melakukan klasifikasi gambar dan dibandingkan berdasarkan hasil evaluasinya.
 
-## Tujuan Proyek
+Aplikasi dikembangkan menggunakan Python dan Streamlit sehingga pengguna dapat mengunggah gambar rumah adat dan memperoleh hasil prediksi secara langsung.
+
+### Tujuan Proyek
 
 1. Mengembangkan sistem klasifikasi gambar rumah adat Indonesia.
 2. Menerapkan algoritma Deep Learning untuk pengenalan gambar.
 3. Membandingkan performa model Custom CNN dan MobileNetV2.
-4. Mengevaluasi model menggunakan metrik Accuracy, Precision, Recall, dan F1-Score.
+4. Mengevaluasi performa model menggunakan Accuracy, Precision, Recall, dan F1-Score.
 5. Mengembangkan aplikasi klasifikasi berbasis web menggunakan Streamlit.
 
-## Teknologi yang Digunakan
+## 2. Teknologi yang Digunakan
 
 - Python
 - TensorFlow dan Keras
-- Custom CNN
+- Custom Convolutional Neural Network (CNN)
 - MobileNetV2
 - Transfer Learning
 - NumPy
@@ -32,53 +33,66 @@ Aplikasi dikembangkan menggunakan Python dan Streamlit agar pengguna dapat mengu
 - Streamlit
 - Pillow
 
-## Struktur Proyek
+## 3. Struktur Proyek
 
 ```text
-UAP-Klasifikasi-Rumah-Adat/
+Klasifikasi_Rumah_Adat/
 │
-├── dataset_baru/
+├── dataset/
+│   ├── test/
 │   ├── train/
-│   ├── validation/
-│   └── test/
+│   └── validation/
 │
 ├── models/
-│   ├── rumah_adat_model.keras
-│   ├── mobilenetv2.keras
-│   ├── best_model.keras
-│   ├── best_mobilenetv2.keras
-│   ├── class_names.json
-│   ├── results.json
 │   ├── akurasi.png
-│   ├── loss.png
-│   ├── perbandingan_model.png
+│   ├── best_mobilenetv2.keras
+│   ├── best_model.keras
+│   ├── class_names.json
+│   ├── cnn_accuracy.png
+│   ├── cnn.keras
 │   ├── confusion_CNN.png
-│   └── confusion_MobileNetV2.png
+│   ├── confusion_MobileNetV2.png
+│   ├── loss.png
+│   ├── mobilenetv2_accuracy.png
+│   ├── mobilenetv2.keras
+│   ├── perbandingan_model.png
+│   ├── result.json
+│   └── rumah_adat_model.keras
 │
+├── .gitignore
 ├── app.py
-├── train.py
-├── requirements.txt
+├── augment.py
+├── cek_dataset.py
+├── cek_duplikasi.py
 ├── README.md
-└── .gitignore
+├── requirements.txt
+├── resplit.py
+├── train.py
+└── uap mesin.py
 ```
 
-## Dataset
 
-Dataset yang digunakan berupa gambar rumah adat Indonesia yang dibagi menjadi tiga bagian:
+## 4. Dataset
 
-- Training: Data untuk melatih model.
-- Validation: Data untuk memvalidasi proses training.
-- Testing: Data untuk menguji performa model.
+Dataset yang digunakan berupa kumpulan gambar rumah adat Indonesia yang dikelompokkan berdasarkan kelas atau jenis rumah adat.
 
-Sumber dataset: [Masukkan sumber dataset yang digunakan]
+Dataset dibagi menjadi tiga bagian:
 
-Dataset disusun berdasarkan folder kelas masing-masing agar dapat dibaca menggunakan fungsi `image_dataset_from_directory` dari TensorFlow.
+- **Training:** Digunakan untuk melatih model.
+- **Validation:** Digunakan untuk memantau performa model selama proses pelatihan.
+- **Testing:** Digunakan untuk menguji kemampuan model dalam mengklasifikasikan gambar yang belum digunakan selama pelatihan.
 
-## Model Deep Learning
+Dataset disusun berdasarkan folder kelas masing-masing agar dapat diproses menggunakan TensorFlow.
 
-### 1. Custom CNN
+Sumber dataset: [Isi sumber dataset yang digunakan]
 
-Custom CNN merupakan model Convolutional Neural Network yang dibangun menggunakan beberapa lapisan:
+## 5. Deskripsi Model
+
+### 5.1 Custom Convolutional Neural Network (CNN)
+
+Custom CNN merupakan model Deep Learning yang dibangun menggunakan beberapa lapisan untuk mengekstraksi fitur dari gambar.
+
+Arsitektur model terdiri dari:
 
 - Convolutional Layer
 - Max Pooling Layer
@@ -87,19 +101,73 @@ Custom CNN merupakan model Convolutional Neural Network yang dibangun menggunaka
 - Dropout Layer
 - Softmax Output Layer
 
-Model ini digunakan untuk mempelajari fitur gambar rumah adat berdasarkan dataset training.
+Model ini mempelajari pola dan karakteristik gambar rumah adat berdasarkan dataset yang digunakan selama proses training.
 
-### 2. MobileNetV2
+### 5.2 MobileNetV2
 
 MobileNetV2 merupakan arsitektur Deep Learning yang menggunakan pendekatan Transfer Learning.
 
-Model menggunakan bobot pretrained ImageNet dan dilakukan pembekuan layer pretrained untuk proses ekstraksi fitur.
+Model ini memanfaatkan bobot pretrained dari ImageNet sebagai dasar ekstraksi fitur gambar. Selanjutnya, lapisan klasifikasi disesuaikan dengan jumlah kelas rumah adat yang digunakan dalam penelitian.
 
-Selanjutnya, ditambahkan Global Average Pooling dan Dense Layer untuk menyesuaikan model dengan klasifikasi rumah adat Indonesia.
+MobileNetV2 digunakan sebagai model pembanding terhadap Custom CNN untuk mengetahui perbedaan performa kedua pendekatan tersebut.
 
-## Evaluasi Model
+## 6. Langkah-langkah Instalasi
 
-Kedua model dievaluasi menggunakan beberapa metrik:
+### 6.1 Clone Repository
+
+```bash
+git clone https://github.com/dsamanda925/Klasifikasi_Rumah_Adat.git
+```
+
+### 6.2 Masuk ke Folder Proyek
+
+```bash
+cd Klasifikasi_Rumah_Adat
+```
+
+### 6.3 Membuat Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### 6.4 Mengaktifkan Virtual Environment
+
+Untuk Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 6.5 Menginstal Dependensi
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6.6 Menjalankan Aplikasi
+
+Jalankan perintah berikut:
+
+```bash
+streamlit run app.py
+```
+
+Setelah berhasil dijalankan, aplikasi dapat diakses melalui browser menggunakan alamat lokal yang ditampilkan oleh Streamlit.
+
+### 6.7 Training Model
+
+Jika ingin melakukan pelatihan ulang model, pastikan dataset sudah tersedia sesuai struktur yang dibutuhkan oleh program, kemudian jalankan:
+
+```bash
+python train.py
+```
+
+## 7. Hasil dan Analisis
+
+Evaluasi dilakukan untuk membandingkan performa Custom CNN dan MobileNetV2 berdasarkan beberapa metrik pengujian.
+
+Metrik yang digunakan meliputi:
 
 - Accuracy
 - Precision
@@ -108,107 +176,88 @@ Kedua model dievaluasi menggunakan beberapa metrik:
 - Confusion Matrix
 - Waktu Training
 
-Hasil evaluasi disimpan dalam folder `models` dalam bentuk file JSON dan gambar grafik.
+### 7.1 Tabel Perbandingan Model
 
-Perbandingan hasil model dapat dilihat melalui aplikasi web pada menu Evaluasi Model.
+| Metrik Evaluasi | Custom CNN | MobileNetV2 |
+|---|---|---|
+| Accuracy | [92.90] | [97.42] |
+| Precision | [92.91] | [97.44] |
+| Recall | [92.90] | [97.42] |
+| F1-Score | [92.85] | [97.42] |
+| Waktu Training | [406.59s] | [443.58s] |
 
-## Fitur Aplikasi Web
 
-Aplikasi ini memiliki beberapa fitur utama:
+### 7.2 Grafik Perbandingan Model
 
-1. **Beranda & Klasifikasi**
-   - Mengunggah gambar rumah adat.
-   - Melakukan prediksi menggunakan Custom CNN.
-   - Melakukan prediksi menggunakan MobileNetV2.
-   - Menampilkan hasil dan confidence dari kedua model.
+Hasil evaluasi model ditampilkan dalam bentuk grafik untuk memudahkan analisis perbandingan performa kedua model.
 
-2. **Evaluasi Model**
-   - Menampilkan perbandingan Accuracy.
-   - Menampilkan Precision, Recall, dan F1-Score.
-   - Menampilkan grafik perbandingan performa.
-   - Menampilkan Confusion Matrix.
-   - Menampilkan waktu training.
+Tambahkan grafik hasil evaluasi dari folder `models`:
 
-3. **Tentang Proyek**
-   - Menjelaskan tujuan pengembangan.
-   - Menjelaskan model yang digunakan.
-   - Menjelaskan teknologi yang diterapkan.
-
-## Instalasi dan Cara Menjalankan
-
-### 1. Clone Repository
-
-```bash
-git clone https://github.com/USERNAME/NAMA-REPOSITORY.git
+```markdown
+![Perbandingan Model](models/perbandingan_model.png)
 ```
 
-### 2. Masuk ke Folder Proyek
+### 7.3 Confusion Matrix
 
-```bash
-cd UAP-Klasifikasi-Rumah-Adat
+Confusion Matrix digunakan untuk melihat hasil klasifikasi yang benar maupun kesalahan prediksi pada setiap kelas rumah adat.
+
+**Custom CNN:**
+
+```markdown
+![Confusion Matrix CNN](models/confusion_CNN.png)
 ```
 
-### 3. Buat Virtual Environment
+**MobileNetV2:**
 
-```bash
-python -m venv .venv
+```markdown
+![Confusion Matrix MobileNetV2](models/confusion_MobileNetV2.png)
 ```
 
-### 4. Aktifkan Virtual Environment
+### 7.4 Analisis Hasil
 
-Windows:
+Berdasarkan hasil pengujian, kedua model dibandingkan untuk mengetahui kemampuan masing-masing dalam mengklasifikasikan gambar rumah adat Indonesia.
 
-```bash
-.venv\Scripts\activate
-```
+Analisis dilakukan dengan memperhatikan nilai Accuracy, Precision, Recall, F1-Score, serta Confusion Matrix. Model dengan performa terbaik ditentukan berdasarkan hasil evaluasi aktual pada data testing.
 
-### 5. Install Library
+## 8. Fitur Aplikasi Web
 
-```bash
-pip install -r requirements.txt
-```
+Aplikasi klasifikasi rumah adat memiliki beberapa fitur utama:
 
-### 6. Training Model
+### 8.1 Beranda dan Klasifikasi
 
-Pastikan dataset sudah tersedia di folder `dataset_baru`, kemudian jalankan:
+- Mengunggah gambar rumah adat.
+- Melakukan prediksi menggunakan Custom CNN.
+- Melakukan prediksi menggunakan MobileNetV2.
+- Menampilkan hasil klasifikasi dan confidence dari kedua model.
 
-```bash
-python train.py
-```
+### 8.2 Evaluasi Model
 
-Proses training akan menghasilkan model dan file evaluasi di folder `models`.
+- Menampilkan perbandingan Accuracy.
+- Menampilkan Precision, Recall, dan F1-Score.
+- Menampilkan grafik perbandingan performa.
+- Menampilkan Confusion Matrix.
+- Menampilkan waktu training.
 
-### 7. Menjalankan Aplikasi Web
+### 8.3 Tentang Proyek
 
-Setelah proses training selesai, jalankan:
+Menampilkan informasi mengenai tujuan proyek, teknologi yang digunakan, dan model Deep Learning yang diterapkan.
 
-```bash
-streamlit run app.py
-```
+## 9. Demo Aplikasi
 
-Aplikasi akan berjalan melalui browser.
+Aplikasi dapat diakses secara online melalui Streamlit Community Cloud.
 
-## Hasil dan Analisis
+**Link Demo:** (https://klasifikasirumahadatgit-e5nptochhm9nsn29jy4c85.streamlit.app/)
 
-Hasil perbandingan Custom CNN dan MobileNetV2 disimpan dalam:
+## 10. Repository GitHub
 
-- `models/results.json`
-- `models/akurasi.png`
-- `models/loss.png`
-- `models/perbandingan_model.png`
-- `models/confusion_CNN.png`
-- `models/confusion_MobileNetV2.png`
+Source code dan file pendukung proyek dapat diakses melalui repository berikut:
 
-Nilai hasil evaluasi akan ditampilkan berdasarkan hasil pengujian pada dataset testing.
+https://github.com/dsamanda925/Klasifikasi_Rumah_Adat
 
-## Demo Aplikasi
+## 11. Penutup
 
-Link Demo: [Masukkan tautan deployment aplikasi]
+Proyek Klasifikasi Rumah Adat Indonesia merupakan penerapan teknologi Artificial Intelligence dan Deep Learning dalam bidang pengenalan citra.
 
-## Repository GitHub
+Melalui perbandingan model Custom CNN dan MobileNetV2, proyek ini bertujuan untuk mengetahui pendekatan yang memberikan performa terbaik dalam mengklasifikasikan berbagai jenis rumah adat Indonesia.
 
-Link Repository: [Masukkan tautan GitHub]
-
-## Penutup
-
-Proyek ini diharapkan dapat membantu mengenali dan memperkenalkan keberagaman rumah adat Indonesia melalui penerapan teknologi Artificial Intelligence dan Deep Learning.
+Aplikasi berbasis web yang dikembangkan menggunakan Streamlit diharapkan dapat memudahkan pengguna dalam mengenali dan mempelajari keberagaman rumah adat Indonesia.
